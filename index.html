@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verda Skin BD | Skincare Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f8faf6;color:#263b2d}
+header{background:#164b35;color:white;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#d9c38b}
+header p{font-size:11px;color:#e0eadf;margin-top:4px}
+.search{width:100%;padding:12px;border:0;border-radius:10px;margin-top:15px;font-size:15px}
+.hero{margin:15px;padding:25px 18px;background:linear-gradient(120deg,#dcebdc,#f5f0df);border-radius:16px}
+.hero h1{font-size:27px;color:#164b35;margin-bottom:10px}
+.hero p{font-size:14px;line-height:1.6}
+.btn{display:inline-block;background:#164b35;color:white;padding:11px 18px;border:0;border-radius:8px;margin-top:14px;text-decoration:none;font-weight:bold}
+h2{font-size:20px;margin:22px 15px 12px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 15px}
+.categories button{white-space:nowrap;border:1px solid #d6e2d4;background:white;padding:10px 15px;border-radius:20px;color:#164b35}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 13px 25px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px #0000000c}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f0f3ed}
+.info{padding:11px}
+.info h3{font-size:14px;min-height:36px;line-height:1.4}
+.price{color:#17613d;font-weight:bold;margin-top:8px}
+.order{width:100%;border:0;background:#17613d;color:white;padding:10px;border-radius:7px;margin-top:10px}
+footer{background:#164b35;color:white;text-align:center;padding:25px 15px;font-size:13px;line-height:2}
+.note{padding:12px;text-align:center;color:#607467;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div>
+<div class="logo">VERDA <span>SKIN</span> BD</div>
+<p>Natural Beauty • Healthy Skin</p>
+</div>
+<div>🛍️</div>
+</div>
+<input class="search" id="search" placeholder="পণ্য খুঁজুন..." oninput="render()">
+</header>
+
+<section class="hero">
+<h1>Healthy Skin,<br>Happier You.</h1>
+<p>আপনার ত্বকের যত্নে বেছে নিন মানসম্মত স্কিনকেয়ার পণ্য।</p>
+<a href="#shop" class="btn">Shop Now →</a>
+</section>
+
+<h2>Shop By Category</h2>
+<div class="categories">
+<button onclick="setCat('সব')">সব পণ্য</button>
+<button onclick="setCat('Cleanser')">Cleanser</button>
+<button onclick="setCat('Moisturizer')">Moisturizer</button>
+<button onclick="setCat('Sunscreen')">Sunscreen</button>
+<button onclick="setCat('Serum')">Serum</button>
+</div>
+
+<h2 id="shop">Featured Products</h2>
+<div class="products" id="products"></div>
+
+<div class="note">বিশ্বস্ত স্কিনকেয়ার শপ • Verda Skin BD</div>
+
+<footer>
+<h2>VERDA SKIN BD</h2>
+<p>Pure Care. Real Confidence.</p>
+<p>অর্ডার ও যোগাযোগের জন্য WhatsApp করুন</p>
+<p>© Verda Skin BD</p>
+</footer>
+
+<script>
+const whatsapp = "8801540773881";
+const items = [
+{name:"CeraVe Foaming Cleanser",category:"Cleanser",price:0,image:"https://placehold.co/400x400/e8eee5/164b35?text=CeraVe+Cleanser"},
+{name:"CeraVe Moisturising Cream",category:"Moisturizer",price:0,image:"https://placehold.co/400x400/e8eee5/164b35?text=CeraVe+Cream"},
+{name:"Beauty of Joseon Sunscreen",category:"Sunscreen",price:0,image:"https://placehold.co/400x400/e8eee5/164b35?text=BOJ+Sunscreen"},
+{name:"The Ordinary Niacinamide",category:"Serum",price:0,image:"https://placehold.co/400x400/e8eee5/164b35?text=Niacinamide"}
+];
+
+let category="সব";
+
+function setCat(c){
+category=c;
+render();
+}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const filtered=items.filter(p=>
+(category==="সব"||p.category===category)&&p.name.toLowerCase().includes(q)
+);
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<div class="info">
+<h3>${p.name}</h3>
+<div class="price">${p.price>0?"৳"+p.price:"দাম শীঘ্রই"}</div>
+<button class="order" onclick="order('${p.name}',${p.price})">Order Now</button>
+</div>
+</div>`).join("");
+}
+
+function order(name,price){
+if(price<=0){
+alert("এই পণ্যের দাম এখনো যোগ করা হয়নি।");
+return;
+}
+const msg=`আসসালামু আলাইকুম, Verda Skin BD।%0Aআমি অর্ডার করতে চাই।%0Aপণ্য: ${encodeURIComponent(name)}%0Aদাম: ৳${price}%0Aপরিমাণ: 1`;
+window.open("https://wa.me/"+whatsapp+"?text="+msg,"_blank");
+}
+
+render();
+</script>
+</body>
+</html>

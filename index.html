@@ -8,38 +8,215 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f8faf6;color:#263b2d}
-header{background:#164b35;color:white;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f8faf6;
+  color:#263b2d;
+}
+
+header{
+  background:#164b35;
+  color:white;
+  padding:16px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
 .logo span{color:#d9c38b}
-header p{font-size:11px;color:#e0eadf;margin-top:4px}
-.search{width:100%;padding:12px;border:0;border-radius:10px;margin-top:15px;font-size:15px}
-.hero{margin:15px;padding:25px 18px;background:linear-gradient(120deg,#dcebdc,#f5f0df);border-radius:16px}
-.hero h1{font-size:27px;color:#164b35;margin-bottom:10px}
-.hero p{font-size:14px;line-height:1.6}
-.btn{display:inline-block;background:#164b35;color:white;padding:11px 18px;border-radius:8px;margin-top:14px;text-decoration:none;font-weight:bold}
-h2{font-size:20px;margin:22px 15px 12px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 15px}
-.categories button{white-space:nowrap;border:1px solid #d6e2d4;background:white;padding:10px 15px;border-radius:20px;color:#164b35}
-.categories button.active{background:#164b35;color:white}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 13px 25px}
-.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px #0000000c}
-.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f0f3ed}
+
+header p{
+  font-size:11px;
+  color:#e0eadf;
+  margin-top:4px;
+}
+
+.search{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  margin-top:15px;
+  font-size:15px;
+}
+
+.hero{
+  margin:15px;
+  padding:25px 18px;
+  background:linear-gradient(120deg,#dcebdc,#f5f0df);
+  border-radius:16px;
+}
+
+.hero h1{
+  font-size:27px;
+  color:#164b35;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:14px;
+  line-height:1.6;
+}
+
+.btn{
+  display:inline-block;
+  background:#164b35;
+  color:white;
+  padding:11px 18px;
+  border-radius:8px;
+  margin-top:14px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+h2{
+  font-size:20px;
+  margin:22px 15px 12px;
+}
+
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:5px 15px;
+}
+
+.categories button{
+  white-space:nowrap;
+  border:1px solid #d6e2d4;
+  background:white;
+  padding:10px 15px;
+  border-radius:20px;
+  color:#164b35;
+  cursor:pointer;
+}
+
+.categories button.active{
+  background:#164b35;
+  color:white;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:10px 13px 25px;
+}
+
+.card{
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 2px 10px #0000000c;
+}
+
+.product-link{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+.card img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:#f0f3ed;
+  display:block;
+}
+
 .info{padding:11px}
-.info h3{font-size:14px;min-height:40px;line-height:1.4}
-.price{color:#17613d;font-weight:bold;margin-top:8px}
-.old-price{font-size:12px;color:#89928a;text-decoration:line-through;margin-left:5px}
-.stock{font-size:11px;color:#58705c;margin-top:7px}
-.order{width:100%;border:0;background:#17613d;color:white;padding:10px;border-radius:7px;margin-top:10px;cursor:pointer}
-.order:disabled{background:#999;cursor:not-allowed}
-.note{padding:12px;text-align:center;color:#607467;font-size:12px}
-.message{text-align:center;padding:25px;color:#607467;font-size:14px;grid-column:1/-1}
-footer{background:#164b35;color:white;text-align:center;padding:25px 15px;font-size:13px;line-height:2}
+
+.info h3{
+  font-size:14px;
+  min-height:40px;
+  line-height:1.4;
+  color:#263b2d;
+}
+
+.info h3:hover{color:#17613d}
+
+.price{
+  color:#17613d;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.old-price{
+  font-size:12px;
+  color:#89928a;
+  text-decoration:line-through;
+  margin-left:5px;
+}
+
+.stock{
+  font-size:11px;
+  color:#58705c;
+  margin-top:7px;
+}
+
+.order{
+  width:100%;
+  border:0;
+  background:#17613d;
+  color:white;
+  padding:10px;
+  border-radius:7px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.order:disabled{
+  background:#999;
+  cursor:not-allowed;
+}
+
+.note{
+  padding:12px;
+  text-align:center;
+  color:#607467;
+  font-size:12px;
+}
+
+.message{
+  text-align:center;
+  padding:25px;
+  color:#607467;
+  font-size:14px;
+  grid-column:1/-1;
+}
+
+footer{
+  background:#164b35;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+  line-height:2;
+}
+
 @media(min-width:700px){
- .products{grid-template-columns:repeat(4,1fr);gap:18px;padding:15px 25px 35px}
- .hero{padding:45px;margin:25px}
- .hero h1{font-size:36px}
+  .products{
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    padding:15px 25px 35px;
+  }
+
+  .hero{
+    padding:45px;
+    margin:25px;
+  }
+
+  .hero h1{font-size:36px}
 }
 </style>
 </head>
@@ -47,47 +224,57 @@ footer{background:#164b35;color:white;text-align:center;padding:25px 15px;font-s
 <body>
 
 <header>
-<div class="top">
-<div>
-<div class="logo">VERDA <span>SKIN</span> BD</div>
-<p>Natural Beauty • Healthy Skin</p>
-</div>
-<div>🛍️</div>
-</div>
-<input class="search" id="search" placeholder="পণ্য খুঁজুন...">
+  <div class="top">
+    <div>
+      <div class="logo">VERDA <span>SKIN</span> BD</div>
+      <p>Natural Beauty • Healthy Skin</p>
+    </div>
+    <div>🛍️</div>
+  </div>
+
+  <input class="search" id="search"
+    placeholder="পণ্য খুঁজুন...">
 </header>
 
 <section class="hero">
-<h1>Healthy Skin,<br>Happier You.</h1>
-<p>আপনার ত্বকের যত্নে বেছে নিন মানসম্মত স্কিনকেয়ার পণ্য।</p>
-<a href="#shop" class="btn">Shop Now →</a>
+  <h1>Healthy Skin,<br>Happier You.</h1>
+  <p>আপনার ত্বকের যত্নে বেছে নিন মানসম্মত স্কিনকেয়ার পণ্য।</p>
+  <a href="#shop" class="btn">Shop Now →</a>
 </section>
 
 <h2>Shop By Category</h2>
+
 <div class="categories" id="categories">
-<button class="active" data-category="সব">সব পণ্য</button>
-<button data-category="Cleanser">Cleanser</button>
-<button data-category="Moisturizer">Moisturizer</button>
-<button data-category="Sunscreen">Sunscreen</button>
-<button data-category="Serum">Serum</button>
+  <button class="active" data-category="সব">সব পণ্য</button>
+  <button data-category="Cleanser">Cleanser</button>
+  <button data-category="Moisturizer">Moisturizer</button>
+  <button data-category="Sunscreen">Sunscreen</button>
+  <button data-category="Serum">Serum</button>
 </div>
 
 <h2 id="shop">Featured Products</h2>
+
 <div class="products" id="products">
-<div class="message">পণ্য লোড হচ্ছে...</div>
+  <div class="message">পণ্য লোড হচ্ছে...</div>
 </div>
 
-<div class="note">বিশ্বস্ত স্কিনকেয়ার শপ • Verda Skin BD</div>
+<div class="note">
+  বিশ্বস্ত স্কিনকেয়ার শপ • Verda Skin BD
+  <br>
+  পণ্যের বিস্তারিত জানতে ছবিতে বা নামে ক্লিক করুন।
+</div>
 
 <footer>
-<h2>VERDA SKIN BD</h2>
-<p>Pure Care. Real Confidence.</p>
-<p>অর্ডার ও যোগাযোগের জন্য WhatsApp করুন</p>
-<p>© Verda Skin BD</p>
+  <h2>VERDA SKIN BD</h2>
+  <p>Pure Care. Real Confidence.</p>
+  <p>অর্ডার ও যোগাযোগের জন্য WhatsApp করুন</p>
+  <p>© Verda Skin BD</p>
 </footer>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbztYZU1mIAllAY74q5hGz4CjtMlckpJVzgU7RE-peysjOQJBkEFpgi6b_ZpcU3m8o_H/exec";
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbztYZU1mIAllAY74q5hGz4CjtMlckpJVzgU7RE-peysjOQJBkEFpgi6b_ZpcU3m8o_H/exec";
 
 const whatsapp = "8801540773881";
 
@@ -105,9 +292,11 @@ function safe(value){
 }
 
 function loadProducts(){
+
   const script = document.createElement("script");
 
   window.verdaCallback = function(data){
+
     if(!Array.isArray(data)){
       showError();
       return;
@@ -118,21 +307,23 @@ function loadProducts(){
   };
 
   script.src = API_URL + "?callback=verdaCallback";
-
   script.onerror = showError;
 
   document.body.appendChild(script);
 }
 
 function showError(){
+
   document.getElementById("products").innerHTML =
-    '<div class="message">পণ্য লোড করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
+  '<div class="message">পণ্য লোড করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
 }
 
 function setCat(value){
+
   category = value;
 
-  document.querySelectorAll(".categories button").forEach(button=>{
+  document.querySelectorAll(".categories button")
+  .forEach(button=>{
     button.classList.toggle(
       "active",
       button.dataset.category === value
@@ -142,63 +333,117 @@ function setCat(value){
   render();
 }
 
-document.getElementById("categories").addEventListener("click", event=>{
-  const button = event.target.closest("button[data-category]");
-  if(button) setCat(button.dataset.category);
-});
+document.getElementById("categories")
+.addEventListener("click",event=>{
 
-document.getElementById("search").addEventListener("input",render);
-
-function render(){
-  const q = document.getElementById("search").value.toLowerCase();
-
-  const filtered = items.map((p,index)=>({...p,_index:index})).filter(p=>
-    (category==="সব" || p.category===category) &&
-    String(p.name).toLowerCase().includes(q)
+  const button = event.target.closest(
+    "button[data-category]"
   );
 
-  const container = document.getElementById("products");
+  if(button) setCat(button.dataset.category);
+
+});
+
+document.getElementById("search")
+.addEventListener("input",render);
+
+function render(){
+
+  const q = document.getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = items
+    .map((p,index)=>({...p,_index:index}))
+    .filter(p=>
+      (category==="সব" || p.category===category) &&
+      String(p.name).toLowerCase().includes(q)
+    );
+
+  const container =
+    document.getElementById("products");
 
   if(!filtered.length){
-    container.innerHTML='<div class="message">কোনো পণ্য পাওয়া যায়নি।</div>';
+
+    container.innerHTML =
+      '<div class="message">কোনো পণ্য পাওয়া যায়নি।</div>';
+
     return;
   }
 
   container.innerHTML = filtered.map(p=>`
+
     <div class="card">
-      <img src="${safe(p.image)}" alt="${safe(p.name)}">
-      <div class="info">
-        <h3>${safe(p.name)}</h3>
-        <div class="price">
-          ৳${Number(p.price).toLocaleString("en-IN")}
-          ${Number(p.oldPrice)>Number(p.price)
-            ? `<span class="old-price">৳${Number(p.oldPrice).toLocaleString("en-IN")}</span>`
-            : ""}
+
+      <a class="product-link"
+         href="product.html?id=${encodeURIComponent(p.id)}">
+
+        <img
+          src="${safe(p.image)}"
+          alt="${safe(p.name)}"
+          loading="lazy">
+
+        <div class="info">
+          <h3>${safe(p.name)}</h3>
+
+          <div class="price">
+            ৳${Number(p.price).toLocaleString("en-IN")}
+
+            ${Number(p.oldPrice)>Number(p.price)
+              ? `<span class="old-price">
+                  ৳${Number(p.oldPrice).toLocaleString("en-IN")}
+                 </span>`
+              : ""}
+          </div>
+
+          <div class="stock">
+            ${Number(p.stock)>0
+              ? "স্টক: "+Number(p.stock)
+              : "স্টক শেষ"}
+          </div>
+
+          <div style="font-size:11px;color:#17613d;margin-top:8px">
+            বিস্তারিত দেখুন →
+          </div>
         </div>
-        <div class="stock">
-          ${Number(p.stock)>0 ? "স্টক: "+Number(p.stock) : "স্টক শেষ"}
-        </div>
-        <button class="order" data-order="${p._index}"
+
+      </a>
+
+      <div style="padding:0 11px 11px">
+        <button class="order"
+          data-order="${p._index}"
           ${Number(p.stock)<=0 ? "disabled" : ""}>
-          ${Number(p.stock)>0 ? "Order Now" : "Out of Stock"}
+
+          ${Number(p.stock)>0
+            ? "Order Now"
+            : "Out of Stock"}
+
         </button>
       </div>
+
     </div>
+
   `).join("");
 
   container.querySelectorAll("img").forEach(img=>{
+
     img.addEventListener("error",()=>{
       img.alt="ছবি লোড হয়নি";
-      img.style.objectFit="contain";
     });
+
   });
 }
 
-document.getElementById("products").addEventListener("click",event=>{
-  const button = event.target.closest("button[data-order]");
+document.getElementById("products")
+.addEventListener("click",event=>{
+
+  const button =
+    event.target.closest("button[data-order]");
+
   if(!button) return;
 
-  const product = items[Number(button.dataset.order)];
+  const product =
+    items[Number(button.dataset.order)];
+
   if(!product || Number(product.stock)<=0) return;
 
   const message =
@@ -209,12 +454,15 @@ document.getElementById("products").addEventListener("click",event=>{
     "পরিমাণ: 1";
 
   window.open(
-    "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),
+    "https://wa.me/"+whatsapp+
+    "?text="+encodeURIComponent(message),
     "_blank"
   );
+
 });
 
 loadProducts();
+
 </script>
 
 </body>

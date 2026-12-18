@@ -1,1 +1,353 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | Verda Skin BD</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f7f9f4;
+  color:#263b2d;
+}
+
+header{
+  background:#164b35;
+  color:white;
+  padding:18px;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.logo span{color:#d9c38b}
+
+header p{
+  font-size:11px;
+  margin-top:5px;
+  color:#e0eadf;
+}
+
+.back{
+  display:inline-block;
+  margin:18px 5%;
+  color:#17613d;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.container{
+  max-width:1000px;
+  margin:10px auto 40px;
+  padding:15px;
+}
+
+.product{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 3px 15px #0000000b;
+}
+
+.product-image{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:#f0f3ed;
+  border-radius:14px;
+}
+
+.category{
+  display:inline-block;
+  background:#e7f0e6;
+  color:#17613d;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+h1{
+  font-size:27px;
+  line-height:1.4;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:25px;
+  color:#17613d;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.old-price{
+  color:#929b92;
+  font-size:16px;
+  text-decoration:line-through;
+  margin-left:8px;
+}
+
+.discount{
+  color:#b47b22;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.stock{
+  color:#58705c;
+  font-size:14px;
+  margin:15px 0;
+}
+
+.description{
+  margin-top:22px;
+  line-height:1.8;
+  font-size:15px;
+  color:#56675a;
+}
+
+.description h3{
+  color:#164b35;
+  margin-bottom:8px;
+}
+
+.order{
+  display:block;
+  width:100%;
+  border:0;
+  background:#17613d;
+  color:white;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:22px;
+  cursor:pointer;
+}
+
+.order:disabled{
+  background:#999;
+  cursor:not-allowed;
+}
+
+.message{
+  text-align:center;
+  padding:45px 15px;
+  color:#607467;
+}
+
+footer{
+  background:#164b35;
+  color:white;
+  text-align:center;
+  padding:25px;
+  line-height:2;
+  font-size:13px;
+}
+
+@media(max-width:650px){
+  .product{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:16px;
+  }
+  h1{font-size:23px}
+  .container{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VERDA <span>SKIN</span> BD</div>
+  <p>Natural Beauty • Healthy Skin</p>
+</header>
+
+<a class="back" href="index.html">← ফিরে যান</a>
+
+<main class="container">
+  <div id="details" class="message">
+    পণ্যের তথ্য লোড হচ্ছে...
+  </div>
+</main>
+
+<footer>
+  <h3>VERDA SKIN BD</h3>
+  <p>Pure Care. Real Confidence.</p>
+  <p>অর্ডার ও যোগাযোগের জন্য WhatsApp করুন</p>
+  <p>© Verda Skin BD</p>
+</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbztYZU1mIAllAY74q5hGz4CjtMlckpJVzgU7RE-peysjOQJBkEFpgi6b_ZpcU3m8o_H/exec";
+
+const whatsapp = "8801540773881";
+
+const productId = new URLSearchParams(
+  window.location.search
+).get("id");
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function showProduct(products){
+
+  const product = products.find(
+    p => String(p.id) === String(productId)
+  );
+
+  const area = document.getElementById("details");
+
+  if(!product){
+    area.innerHTML =
+      "পণ্যটি পাওয়া যায়নি। <br><br>" +
+      '<a href="index.html">হোম পেজে ফিরে যান</a>';
+    return;
+  }
+
+  const price = Number(product.price) || 0;
+  const oldPrice = Number(product.oldPrice) || 0;
+  const stock = Number(product.stock) || 0;
+
+  const discount = oldPrice > price
+    ? Math.round((oldPrice-price)/oldPrice*100)
+    : 0;
+
+  area.className = "product";
+
+  area.innerHTML = `
+    <div>
+      <img class="product-image"
+        src="${safe(product.image)}"
+        alt="${safe(product.name)}"
+        onerror="this.alt='ছবি লোড হয়নি'">
+    </div>
+
+    <div>
+      <span class="category">
+        ${safe(product.category)}
+      </span>
+
+      <h1>${safe(product.name)}</h1>
+
+      <div class="price">
+        ৳${price.toLocaleString("en-IN")}
+        ${oldPrice > price
+          ? `<span class="old-price">
+              ৳${oldPrice.toLocaleString("en-IN")}
+             </span>`
+          : ""}
+      </div>
+
+      ${discount > 0
+        ? `<div class="discount">
+            ${discount}% ছাড়
+           </div>`
+        : ""}
+
+      <div class="stock">
+        ${stock > 0
+          ? "স্টক: " + stock + " টি"
+          : "স্টক শেষ"}
+      </div>
+
+      <div class="description">
+        <h3>পণ্যের বিবরণ</h3>
+        <p>
+          ${product.description
+            ? safe(product.description)
+            : "এই পণ্যের বিস্তারিত তথ্য শীঘ্রই যুক্ত করা হবে।"}
+        </p>
+      </div>
+
+      <button class="order"
+        ${stock <= 0 ? "disabled" : ""}
+        onclick="orderProduct()">
+        ${stock > 0 ? "WhatsApp-এ অর্ডার করুন" : "স্টক শেষ"}
+      </button>
+    </div>
+  `;
+
+  document.title = product.name + " | Verda Skin BD";
+}
+
+function orderProduct(){
+
+  const product = window.currentProduct;
+
+  if(!product || Number(product.stock) <= 0) return;
+
+  const message =
+    "আসসালামু আলাইকুম, Verda Skin BD।\n" +
+    "আমি অর্ডার করতে চাই।\n" +
+    "পণ্য: " + product.name + "\n" +
+    "দাম: ৳" + product.price + "\n" +
+    "পরিমাণ: 1";
+
+  window.open(
+    "https://wa.me/" + whatsapp +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function loadProducts(){
+
+  if(!productId){
+    document.getElementById("details").innerHTML =
+      "পণ্যের আইডি পাওয়া যায়নি। হোম পেজ থেকে পণ্য নির্বাচন করুন।";
+    return;
+  }
+
+  window.verdaProductCallback = function(data){
+
+    if(!Array.isArray(data)){
+      document.getElementById("details").innerText =
+        "পণ্যের তথ্য পাওয়া যাচ্ছে না।";
+      return;
+    }
+
+    window.currentProduct = data.find(
+      p => String(p.id) === String(productId)
+    );
+
+    showProduct(data);
+  };
+
+  const script = document.createElement("script");
+
+  script.src = API_URL +
+    "?callback=verdaProductCallback";
+
+  script.onerror = function(){
+    document.getElementById("details").innerText =
+      "পণ্য লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।";
+  };
+
+  document.body.appendChild(script);
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
+

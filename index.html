@@ -411,6 +411,104 @@ header{
     font-size:13px;
   }
 }
+  /* VERDA PREMIUM PRODUCT SECTION */
+
+#shop{
+  text-align:center;
+  font-size:27px;
+  color:#164b35;
+  margin:35px 15px 20px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  padding:12px 15px 35px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e8eee4;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(22,75,53,.08);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 9px 22px rgba(22,75,53,.14);
+}
+
+.card img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:#f5f8f1;
+  display:block;
+}
+
+.info{
+  padding:13px;
+}
+
+.info h3{
+  color:#263b2d;
+  font-size:15px;
+  line-height:1.5;
+  min-height:45px;
+}
+
+.price{
+  color:#17613d;
+  font-size:17px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.old-price{
+  color:#999;
+  font-size:12px;
+}
+
+.stock{
+  color:#58705c;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.order{
+  width:100%;
+  background:#17613d;
+  color:#fff;
+  border:0;
+  border-radius:25px;
+  padding:12px 8px;
+  margin-top:13px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.order:hover{
+  background:#0e3d2b;
+}
+
+@media(min-width:700px){
+  .products{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+    padding:15px 25px 40px;
+  }
+
+  .info{
+    padding:16px;
+  }
+
+  .info h3{
+    font-size:17px;
+  }
+}
 </style>
 </head>
 

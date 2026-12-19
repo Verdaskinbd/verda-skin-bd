@@ -357,6 +357,60 @@ header{
     font-size:14px;
   }
 }
+  /* LOGO FIX - DESKTOP AND MOBILE */
+
+.logo{
+  display:block !important;
+  width:max-content;
+  max-width:none;
+  flex-shrink:0;
+  white-space:nowrap;
+  font-size:25px;
+  line-height:1.2;
+}
+
+.logo span{
+  display:inline !important;
+}
+
+.logo small{
+  display:block;
+  white-space:nowrap;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:20px;
+}
+
+.main-nav{
+  display:flex;
+  flex-shrink:0;
+  gap:28px;
+}
+
+@media(max-width:650px){
+  .logo{
+    font-size:19px;
+  }
+
+  .logo small{
+    font-size:9px;
+  }
+
+  .main-nav{
+    gap:12px;
+  }
+
+  .main-nav a{
+    font-size:13px;
+  }
+}
 </style>
 </head>
 

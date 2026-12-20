@@ -578,6 +578,7 @@ document.getElementById("quantity")
 document.getElementById("location")
 .addEventListener("change",updateTotal);
 
+
 form.addEventListener("submit",function(event){
 
   event.preventDefault();
@@ -600,10 +601,10 @@ form.addEventListener("submit",function(event){
   const deliveryCharge =
     Number(document.getElementById("location").value);
 
-  const maxStock=Number(currentProduct.stock);
+  const maxStock = Number(currentProduct.stock);
 
   if(!Number.isInteger(quantity) ||
-     quantity<1 || quantity>maxStock){
+     quantity < 1 || quantity > maxStock){
     alert("সঠিক পণ্যের পরিমাণ নির্বাচন করুন।");
     return;
   }
@@ -614,15 +615,41 @@ form.addEventListener("submit",function(event){
   }
 
   const subtotal =
-    Number(currentProduct.price)*quantity;
+    Number(currentProduct.price) * quantity;
 
-  const total=subtotal+deliveryCharge;
+  const total = subtotal + deliveryCharge;
 
   const locationName =
-    deliveryCharge===80
+    deliveryCharge === 80
     ? "ঢাকার ভিতরে"
     : "ঢাকার বাইরে";
 
+  const orderData = {
+    customerName: name,
+    phone: phone,
+    address: address,
+    deliveryArea: locationName,
+    productId: currentProduct.id,
+    productName: currentProduct.name,
+    unitPrice: Number(currentProduct.price),
+    quantity: quantity,
+    subtotal: subtotal,
+    deliveryCharge: deliveryCharge,
+    total: total
+  };
+
+  // Google Sheets-এ অর্ডার পাঠানো
+  fetch(API_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      payload: JSON.stringify(orderData)
+    })
+  }).catch(error => {
+    console.error("Order submission error:", error);
+  });
+
+  // WhatsApp অর্ডার
   const message =
 `আসসালামু আলাইকুম, Verda Skin BD।
 
@@ -645,12 +672,13 @@ Product ID: ${currentProduct.id}
 ধন্যবাদ।`;
 
   const url =
-    "https://wa.me/"+whatsapp+
-    "?text="+encodeURIComponent(message);
+    "https://wa.me/" + whatsapp +
+    "?text=" + encodeURIComponent(message);
 
-  window.open(url,"_blank","noopener");
+  window.open(url, "_blank");
 
 });
+
 
 if(!productId){
 

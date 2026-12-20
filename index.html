@@ -945,6 +945,7 @@ function render(){
   });
 }
 
+
 document.getElementById("products")
 .addEventListener("click",event=>{
 
@@ -958,22 +959,15 @@ document.getElementById("products")
 
   if(!product || Number(product.stock)<=0) return;
 
-  const message =
-    "আসসালামু আলাইকুম, Verda Skin BD।\n" +
-    "আমি অর্ডার করতে চাই।\n" +
-    "পণ্য: "+product.name+"\n" +
-    "দাম: ৳"+product.price+"\n" +
-    "পরিমাণ: 1";
-
-  window.open(
-    "https://wa.me/"+whatsapp+
-    "?text="+encodeURIComponent(message),
-    "_blank"
-  );
+  window.location.href =
+    "product.html?id=" +
+    encodeURIComponent(product.id) +
+    "&order=1";
 
 });
 
 loadProducts();
+
 
 </script>
 

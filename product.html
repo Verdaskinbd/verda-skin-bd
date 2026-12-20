@@ -734,13 +734,17 @@ if(!productId){
 
     `;
 
-    if(available){
-      document.getElementById("openOrderButton")
-      .addEventListener("click",openOrder);
-    }
+   if(available){
+  document.getElementById("openOrderButton")
+  .addEventListener("click",openOrder);
+}
 
-  };
+if(available &&
+   new URLSearchParams(window.location.search).get("order")==="1"){
 
+  openOrder();
+
+}
   script.src=API_URL+"?callback=verdaProductCallback";
 
   script.onerror=function(){
